@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configurações básicas da página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título exibido na aba do navegador -->
+  <title>Portfólio | Luana Carla de Almeida Santana</title>
+
+  <!-- Descrição da página -->
+  <meta
+    name="description"
+    content="Portfólio pessoal de Luana Carla de Almeida Santana, estudante de Engenharia de Software, com interesse em desenvolvimento Full Stack, automações e soluções digitais."
+  >
+
+  <!-- Arquivo de estilos CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!--
+    CABEÇALHO DO SITE
+    Contém:
+    - nome do portfólio
+    - menu principal
+    - botão para abrir/fechar menu no mobile
+    - botão para alternar tema claro/escuro
+  -->
+  <header class="header">
+    <div class="container header-content">
+      <!-- Nome/logo do portfólio -->
+      <a href="#inicio" class="logo">Luana Carla</a>
+
+      <!-- Botão do menu mobile -->
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        ☰
+      </button>
+
+      <!-- Menu principal com navegação por âncoras -->
+      <nav class="nav" id="menu" aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão para alternar tema -->
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar tema claro e escuro"
+        title="Alternar tema"
+      >
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal do site -->
+  <main id="inicio">
+    <!--
+      SEÇÃO INICIAL
+      Apresenta um resumo profissional e uma imagem ilustrativa.
+    -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <!-- Área textual da apresentação -->
+        <div class="hero-text-content">
+          <p class="hero-tag">Portfólio Pessoal • Engenharia de Software</p>
+
+          <h1>Luana Carla de Almeida Santana</h1>
+
+          <p class="hero-description">
+            Sou estudante de <strong>Engenharia de Software</strong> pela
+            <strong>Uninter</strong>, formada em
+            <strong>Administração de Empresas</strong> e com
+            <strong>MBA em Marketing pela Fundace (USP)</strong>.
+          </p>
+
+          <p class="hero-description">
+            Meu objetivo profissional é atuar com programação em alto nível,
+            construindo uma trajetória sólida como
+            <strong>desenvolvedora Full Stack</strong>, com foco em soluções
+            modernas, eficientes e bem estruturadas.
+          </p>
+
+          <!-- Botões de navegação rápida -->
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">Ver projetos</a>
+            <a href="#contato" class="btn btn-secondary">Entrar em contato</a>
+          </div>
+        </div>
+
+        <!-- Área da imagem de destaque -->
+        <div class="hero-image-box">
+          <img
+            src="imagens/hero-dev.jpg"
+            alt="Imagem ilustrativa de programação e desenvolvimento web"
+            class="hero-image"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEÇÃO SOBRE MIM
+      Contém apresentação pessoal, cidade, interesses e hobbies.
+    -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span>01</span>
+          <h2>Sobre mim</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Imagem ilustrativa da seção -->
+          <div class="about-image-box">
+            <img
+              src="imagens/sobre-programacao.jpg"
+              alt="Imagem ilustrativa representando estudos, tecnologia e programação"
+              class="about-image"
+            >
+          </div>
+
+          <!-- Texto da seção -->
+          <div class="card about-content">
+            <p>
+              Meu nome é <strong>Luana Carla de Almeida Santana</strong>, sou de
+              <strong>Ribeirão Preto - SP</strong> e atualmente curso
+              <strong>Engenharia de Software</strong> na <strong>Uninter</strong>.
+            </p>
+
+            <p>
+              Tenho grande interesse pela área de tecnologia, especialmente por
+              desenvolvimento web, automações e criação de soluções digitais que
+              combinem organização, praticidade e inovação.
+            </p>
+
+            <p>
+              Meu objetivo é crescer profissionalmente na programação, atuando em
+              projetos cada vez mais completos e desenvolvendo minhas habilidades
+              para me tornar uma profissional Full Stack.
+            </p>
+
+            <p>
+              Entre meus hobbies, gosto de <strong>jogar games online</strong> e
+              <strong>ler livros de biografia</strong>, atividades que contribuem
+              para meu aprendizado, foco e ampliação de perspectivas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEÇÃO FORMAÇÃO
+      Apresenta formação acadêmica, cursos e idiomas.
+    -->
+    <section id="formacao" class="section section-alt">
+      <div class="container">
+        <div class="section-title">
+          <span>02</span>
+          <h2>Formação</h2>
+        </div>
+
+        <div class="grid-two">
+          <!-- Card com formação acadêmica -->
+          <article class="card">
+            <h3>Formação acadêmica</h3>
+            <ul class="info-list">
+              <li>
+                <strong>Engenharia de Software</strong><br>
+                Uninter - Curso atual
+              </li>
+              <li>
+                <strong>Administração de Empresas</strong><br>
+                Formação concluída
+              </li>
+              <li>
+                <strong>MBA em Marketing</strong><br>
+                Fundace (USP)
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card com idiomas e objetivo -->
+          <article class="card">
+            <h3>Idiomas</h3>
+            <ul class="info-list">
+              <li><strong>Espanhol:</strong> Intermediário</li>
+              <li><strong>Inglês:</strong> Intermediário (cursando)</li>
+            </ul>
+
+            <h3 class="mt-24">Objetivo profissional</h3>
+            <p>
+              Atuar com programação em alto nível, desenvolver soluções digitais
+              modernas e evoluir continuamente como desenvolvedora Full Stack.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEÇÃO PORTFÓLIO
+      Exibe projetos e áreas de atuação.
+      O item "Trackeamento Avançado com GTM" é apenas um projeto listado no portfólio.
+    -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span>03</span>
+          <h2>Portfólio</h2>
+        </div>
+
+        <p class="section-description">
+          A seguir estão alguns projetos e áreas de atuação que representam meu
+          interesse em presença digital, produção de conteúdo, automações e
+          estruturação de soluções online.
+        </p>
+
+        <div class="portfolio-grid">
+          <!-- Projeto 1 -->
+          <article class="card portfolio-card">
+            <img
+              src="imagens/projeto-lcas.jpg"
+              alt="Imagem ilustrativa do projeto LCAS Negócios"
+              class="portfolio-image"
+            >
+
+            <div class="portfolio-body">
+              <h3>LCAS Negócios</h3>
+              <p>
+                Site institucional voltado à apresentação de serviços,
+                posicionamento digital e fortalecimento da presença online.
+              </p>
+              <a
+                href="https://lcasnegocios.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portfolio-link"
+              >
+                Acessar projeto
+              </a>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="card portfolio-card">
+            <img
+              src="imagens/projeto-unversopet.jpg"
+              alt="Imagem ilustrativa do blog Unversopet"
+              class="portfolio-image"
+            >
+
+            <div class="portfolio-body">
+              <h3>Unversopet</h3>
+              <p>
+                Blog com foco em conteúdo, navegação organizada e construção de
+                presença digital para um projeto online temático.
+              </p>
+              <a
+                href="https://unversopet.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portfolio-link"
+              >
+                Acessar projeto
+              </a>
+            </div>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="card portfolio-card">
+            <img
+              src="imagens/projeto-n8n.jpg"
+              alt="Imagem ilustrativa de automações com n8n"
+              class="portfolio-image"
+            >
+
+            <div class="portfolio-body">
+              <h3>Automações com n8n</h3>
+              <p>
+                Desenvolvimento de fluxos automatizados para integração de
+                processos, redução de tarefas manuais e ganho de produtividade.
+              </p>
+              <a href="#contato" class="portfolio-link">Saiba mais</a>
+            </div>
+          </article>
+
+          <!-- Projeto 4 -->
+          <article class="card portfolio-card">
+            <img
+              src="imagens/projeto-gtm.jpg"
+              alt="Imagem ilustrativa de trackeamento avançado com Google Tag Manager"
+              class="portfolio-image"
+            >
+
+            <div class="portfolio-body">
+              <h3>Trackeamento Avançado com GTM</h3>
+              <p>
+                Projeto voltado à organização de eventos e monitoramento de dados
+                com Google Tag Manager, com foco em análise de interações e apoio
+                à tomada de decisão.
+              </p>
+              <a href="#contato" class="portfolio-link">Solicitar detalhes</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEÇÃO CONTATO
+      Contém o formulário com:
+      - nome
+      - e-mail
+      - mensagem
+
+      O JavaScript fará:
+      - validação dos campos obrigatórios
+      - validação do formato do e-mail
+      - exibição de mensagens de erro/sucesso
+      - limpeza dos campos após o envio
+    -->
+    <section id="contato" class="section section-alt">
+      <div class="container">
+        <div class="section-title">
+          <span>04</span>
+          <h2>Contato</h2>
+        </div>
+
+        <div class="card contact-card">
+          <p class="contact-text">
+            Entre em contato preenchendo o formulário abaixo.
+          </p>
+
+          <!-- Formulário de contato -->
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="nome">Nome</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Digite seu nome"
+              >
+              <small class="error-message" id="nome-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Digite seu e-mail"
+              >
+              <small class="error-message" id="email-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                rows="6"
+                placeholder="Digite sua mensagem"
+              ></textarea>
+              <small class="error-message" id="mensagem-error"></small>
+            </div>
+
+            <!-- Botão de envio -->
+            <button type="submit" class="btn btn-primary btn-full">
+              Enviar mensagem
+            </button>
+
+            <!-- Área de mensagem visual exibida pelo JavaScript -->
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 - Portfólio de Luana Carla de Almeida Santana</p>
+    </div>
+  </footer>
+
+  <!-- Arquivo JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+/*
+====================================================
+PORTFÓLIO - ARQUIVO DE ESTILO CSS
+Autor: Luana Carla de Almeida Santana
+
+Este arquivo define:
+- cores e tipografia do site
+- layout responsivo
+- estilo das seções
+- cards do portfólio
+- formulário de contato
+- tema claro/escuro
+====================================================
+*/
+
+/* ================================
+   1. VARIÁVEIS GERAIS DE COR
+================================ */
+:root {
+  --bg-color: #f7f5f2;
+  --bg-soft: #f0ece6;
+  --surface-color: #ffffff;
+  --surface-alt: #fcfaf7;
+
+  --text-color: #1f1f1f;
+  --text-soft: #555555;
+  --title-color: #111111;
+
+  --primary-color: #6f4e37;
+  --primary-hover: #5c402d;
+  --secondary-color: #d9c7b0;
+  --accent-color: #b08d57;
+
+  --border-color: #e5ddd3;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+
+  --success-color: #1f7a3d;
+  --error-color: #b42318;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --transition: all 0.3s ease;
+}
+
+/* ================================
+   2. TEMA ESCURO
+   Aplicado quando o JavaScript
+   adiciona a classe .dark no body
+================================ */
+body.dark {
+  --bg-color: #141414;
+  --bg-soft: #1c1c1c;
+  --surface-color: #1f1f1f;
+  --surface-alt: #252525;
+
+  --text-color: #f2f2f2;
+  --text-soft: #c7c7c7;
+  --title-color: #ffffff;
+
+  --primary-color: #d4a373;
+  --primary-hover: #bc8c5f;
+  --secondary-color: #3a3129;
+  --accent-color: #e6c79c;
+
+  --border-color: #333333;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+
+  --success-color: #56c271;
+  --error-color: #ff7b72;
+}
+
+/* ================================
+   3. RESET BÁSICO
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Rolagem suave entre as seções */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilo geral do corpo da página */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: var(--transition);
+}
+
+/* Imagens sempre responsivas */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Links sem sublinhado padrão */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Lista sem marcadores padrão */
+ul {
+  list-style: none;
+}
+
+/* ================================
+   4. CLASSES UTILITÁRIAS
+================================ */
+.container {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-alt {
+  background-color: var(--bg-soft);
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+/* ================================
+   5. CABEÇALHO / MENU
+================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+/* Ajusta fundo do header no tema escuro */
+body.dark .header {
+  background-color: rgba(20, 20, 20, 0.88);
+}
+
+.header-content {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Nome/logo */
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--title-color);
+  letter-spacing: 0.4px;
+}
+
+/* Lista do menu */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Links do menu */
+.nav-list a {
+  color: var(--text-color);
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+}
+
+/* Efeito de destaque no hover */
+.nav-list a:hover {
+  color: var(--primary-color);
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: var(--transition);
+}
+
+.nav-list a:hover::after {
+  width: 100%;
+}
+
+/* Botões do topo */
+.menu-toggle,
+.theme-toggle {
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1.1rem;
+}
+
+.menu-toggle:hover,
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+/* O botão hamburguer fica oculto no desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* ================================
+   6. HERO / SEÇÃO INICIAL
+================================ */
+.hero {
+  padding: 120px 0 90px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+    linear-gradient(135deg, var(--bg-soft), var(--bg-color));
+}
+
+body.dark .hero {
+  background:
+    linear-gradient(rgba(20, 20, 20, 0.35), rgba(20, 20, 20, 0.35)),
+    linear-gradient(135deg, var(--bg-soft), var(--bg-color));
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  background-color: var(--secondary-color);
+  color: var(--title-color);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1.1;
+  color: var(--title-color);
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+  max-width: 640px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.hero-image-box {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: 0 12px 35px var(--shadow-color);
+}
+
+.hero-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+/* ================================
+   7. BOTÕES
+================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--title-color);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-color);
+  transform: translateY(-2px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ================================
+   8. TÍTULOS DAS SEÇÕES
+================================ */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.section-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  color: var(--title-color);
+  font-weight: 700;
+}
+
+.section-title h2 {
+  font-size: 2rem;
+  color: var(--title-color);
+}
+
+.section-description {
+  color: var(--text-soft);
+  max-width: 760px;
+  margin-bottom: 28px;
+  font-size: 1rem;
+}
+
+/* ================================
+   9. CARDS PADRÃO
+================================ */
+.card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: 0 10px 28px var(--shadow-color);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: var(--title-color);
+  margin-bottom: 16px;
+}
+
+.card p {
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+
+/* ================================
+   10. SOBRE MIM
+================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.about-image-box {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: 0 10px 28px var(--shadow-color);
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================================
+   11. FORMAÇÃO
+================================ */
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.info-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-soft);
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+/* ================================
+   12. PORTFÓLIO
+================================ */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.portfolio-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.portfolio-body {
+  padding: 24px;
+}
+
+.portfolio-body h3 {
+  margin-bottom: 12px;
+}
+
+.portfolio-body p {
+  min-height: 96px;
+}
+
+.portfolio-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--primary-color);
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.portfolio-link:hover {
+  color: var(--primary-hover);
+  transform: translateX(3px);
+}
+
+/* ================================
+   13. CONTATO / FORMULÁRIO
+================================ */
+.contact-card {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.contact-text {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--title-color);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-alt);
+  color: var(--text-color);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(111, 78, 55, 0.12);
+}
+
+body.dark .form-group input:focus,
+body.dark .form-group textarea:focus {
+  box-shadow: 0 0 0 4px rgba(212, 163, 115, 0.18);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.error-message {
+  display: block;
+  margin-top: 6px;
+  min-height: 18px;
+  color: var(--error-color);
+  font-size: 0.9rem;
+}
+
+.form-status {
+  margin-top: 18px;
+  font-weight: 700;
+  min-height: 24px;
+}
+
+/* ================================
+   14. RODAPÉ
+================================ */
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  text-align: center;
+}
+
+.footer p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+/* ================================
+   15. RESPONSIVIDADE
+================================ */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .hero-grid,
+  .about-grid,
+  .grid-two,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    height: 340px;
+  }
+
+  .about-image {
+    min-height: 320px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+  .header-content {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  /* Mostra o botão menu no mobile */
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Menu mobile inicialmente escondido */
+  .nav {
+    display: none;
+    width: 100%;
+  }
+
+  /* Classe ativada pelo JavaScript */
+  .nav.active {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    margin-top: 10px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px var(--shadow-color);
+  }
+
+  .hero {
+    padding: 100px 0 70px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-title h2 {
+    font-size: 1.65rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .hero-image {
+    height: 260px;
+  }
+
+  .portfolio-image {
+    height: 200px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+
+/* Telas muito pequenas */
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero-tag {
+    font-size: 0.82rem;
+  }
+
+  .section-title {
+    align-items: flex-start;
+  }
+
+  .section-title span {
+    width: 38px;
+    height: 38px;
+  }
+
+  .section-title h2 {
+    font-size: 1.45rem;
+  }
+}
